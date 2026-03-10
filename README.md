@@ -1,74 +1,35 @@
-# React + TypeScript + Vite
+# Pop Shapes – Basic Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and fun arcade-style game where players pop shapes to earn points. The shapes appear on the screen and the player must click or tap them before they disappear.
+In **Pop Shapes**, different shapes appear randomly on the screen. Each shape awards a specific number of points when popped. The goal is to score as many points as possible before the time runs out or the shapes disappear.
 
-Currently, two official plugins are available:
+| Shape  | Points Awarded |
+| ------ | -------------- |
+| Circle | 10 points      |
+| Square | 20 points      |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🕹️ How to Play
 
-## React Compiler
+1. Start the game.
+2. Shapes will appear randomly on the screen.
+3. Click or tap on a shape to **pop it**.
+4. Earn points based on the shape you pop.
+5. Try to achieve the **highest score possible**.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## ⚙️ Game Mechanics
 
-## Expanding the ESLint configuration
+- Shapes spawn randomly.
+- Each shape stays on the screen for a limited time.
+- If a shape disappears before being popped, no points are awarded.
+- The game tracks the **total score**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧩 Technologies
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This project can be implemented using:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- HTML
+- CSS
+- TypeScript
+- REACT
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# TS-pop-shapes
+This project is open-source and free to use for learning or personal projects.
