@@ -1,3 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Henny+Penny&family=Kablammo&display=swap");
+
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --width-shape: min(7vh, 7vw);
+  --height-shape: min(7vh, 7vw);
+}
+
+html {
+  height: 100vh;
+}
+
+body {
+  margin: 0;
+  background-color: hsl(82, 49%, 54%);
+  overflow: hidden;
+  font-family: "Henny Penny", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 0;
+}
+
+.tutorial-box {
+  width: min(100vh, 100vw);
+  height: min(65vh, 65vw);
+  padding: 2rem 5rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: hsl(202, 49%, 54%);
+  font-size: min(3.5vh, 3.5vw);
+  line-height: 1.75em;
+  color: hsl(0, 0%, 13%);
+  overflow-y: auto;
+}
+
+.tutorial-box h1 {
+  font-size: min(5vh, 5vw);
+  line-height: 1.5em;
+  margin-bottom: 1em;
+}
+
+.tutorial-box div {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+button {
+  font-size: min(2.5vh, 2.5vw);
+  font-family: inherit;
+  background-color: transparent;
+  color: inherit;
+  padding: min(0.5vh, 0.5vw) min(4vh, 4vw);
+  background-color: hsl(52, 86%, 70%);
+  color: hsl(0, 0%, 13%);
+  cursor: inherit;
+  border-radius: 0.5em;
+  transition: top 0.1s ease-in-out;
+}
+
+button:hover {
+  background-color: hsla(52, 86%, 70%, .9);
+  box-shadow: 0 0.3em 0.5em hsla(54, 35%, 16%, 0.9);
+}
+
+button:active {
+  background-color: hsla(52, 86%, 70%, .75);
+  top: 0.1em;
+}
+
+.start-game-button {
+  margin-top: min(2vh, 2vw);
+}
+
+.timer {
+  font-size: min(75vh, 75vw);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: hsl(0, 0%, 0%);
+  opacity: .2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-53%);
+}
+
+.pause-box {
+  width: 100%;
+  font-size: min(10vh, 10vw);
+  padding-top: 1.5rem;
+  text-transform: uppercase;
+  background-color: hsl(52, 86%, 70%);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  text-align: center;
+  letter-spacing: 0.5rem;
+  color: hsl(0, 0%, 13%);
+}
+
+.finish-message-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: min(10vh, 10vw);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: hsl(0, 0%, 13%);
+}
+
+/*----------shapes-----------*/
+
+.circle {
+  position: absolute;
+  width: var(--width-shape);
+  height: var(--height-shape);
+  background-color: hsl(232, 49%, 54%);
+  border: 4px solid hsla(0, 100%, 0%, .3);
+  border-radius: 50%;
+}
+
+.square {
+  position: absolute;
+  width: var(--width-shape);
+  height: var(--height-shape);
+  background-color: hsl(292, 49%, 54%);
+  border: 4px solid hsla(0, 100%, 0%, .3);
 }

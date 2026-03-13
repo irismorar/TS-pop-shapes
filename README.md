@@ -1,12 +1,11 @@
 # Pop Shapes – Basic Game
 
-A simple and fun arcade-style game where players pop shapes to earn points. The shapes appear on the screen and the player must click or tap them before they disappear.
-In **Pop Shapes**, different shapes appear randomly on the screen. Each shape awards a specific number of points when popped. The goal is to score as many points as possible before the time runs out or the shapes disappear.
+A simple browser game built with React and TypeScript where players have 60 seconds to pop shapes and earn points. Different shapes appear randomly on the screen. Each shape awards a specific number of points when popped. The goal is to score as least 250 points before the time runs out. After the 60 second timer ends, the player wins only if the score is 100 points or more.
 
 | Shape  | Points Awarded |
 | ------ | -------------- |
-| Circle | 10 points      |
-| Square | 20 points      |
+| Circle | 5 points       |
+| Square | 7 points       |
 
 ## 🕹️ How to Play
 
@@ -15,6 +14,13 @@ In **Pop Shapes**, different shapes appear randomly on the screen. Each shape aw
 3. Click or tap on a shape to **pop it**.
 4. Earn points based on the shape you pop.
 5. Try to achieve the **highest score possible**.
+
+## Win Condition
+
+After the 60 second timer ends:
+
+- If the player's score is 200 points or more, the player wins.
+- If the player's score is less than 200 points, the player loses.
 
 ## ⚙️ Game Mechanics
 

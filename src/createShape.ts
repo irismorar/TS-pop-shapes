@@ -1,24 +1,24 @@
-export type Shape = {
+export type ShapeType = {
   id: string;
-  shapeType: string;
+  shapeForm: string;
   x: number;
   y: number;
-  score: number;
+  points: number;
 };
 const shapesType: ("circle" | "square")[] = ["circle", "square"];
 const scoreDictionary = {
   circle: 5,
-  square: 10,
+  square: 7,
 };
 
-export function createShape(): Shape {
-  const shapeType = getShapeType();
+export function createShape(): ShapeType {
+  const shapeForm = getShapeType();
   return {
     id: crypto.randomUUID(),
-    shapeType,
-    x: Math.random() * (window.innerWidth - 40),
-    y: Math.random() * (window.innerHeight - 40),
-    score: scoreDictionary[shapeType],
+    shapeForm,
+    x: Math.random() * (window.innerWidth - 60),
+    y: Math.random() * (window.innerHeight - 60),
+    points: scoreDictionary[shapeForm],
   };
 }
 
