@@ -26,7 +26,7 @@ export default function App() {
           the battle.
           <br />
           Whatch out: the battle only lasts{" "}
-          <span style={{ color: "hsl(0, 0%, 100%)" }}>60</span> seconds!
+          <span style={{ color: "hsl(0, 0%, 100%)" }}>30</span> seconds!
           <br /> <br /> Crack on!
           <div>
             <button

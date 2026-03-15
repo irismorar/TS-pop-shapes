@@ -8,7 +8,7 @@ type Props = {
 export function Shape({ shape, onPopShape }: Props) {
   return (
     <div
-      className={shape.shapeForm}
+      className={`shape ${shape.shapeForm}`}
       style={{ left: `${shape.x}px`, top: `${shape.y}px` }}
       onClick={() => onPopShape(shape)}
     ></div>

@@ -12,7 +12,7 @@ export function useShapes() {
   const intervalRef = useRef<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);
-  const [totalSecondsRemaining, setTotalSecondsRemaining] = useState(60);
+  const [totalSecondsRemaining, setTotalSecondsRemaining] = useState(30);
   const timerRef = useRef<number | null>(null);
 
   const togglePause = useCallback(() => {
@@ -44,7 +44,7 @@ export function useShapes() {
           return;
         }
         setTotalSecondsRemaining((prev) => prev - 1);
-      }, 600);
+      }, 1000);
     }
 
     return () => {
@@ -53,7 +53,7 @@ export function useShapes() {
       }
       clearInterval(timerRef.current);
     };
-  }, [isPaused, page, score, totalSecondsRemaining]);
+  }, [isPaused, page, totalSecondsRemaining]);
 
   useEffect(() => {
     const handleKeyUp = (event: KeyboardEvent) => {
@@ -90,7 +90,7 @@ export function useShapes() {
 
   const restart = useCallback(() => {
     setPage("tutorial");
-    setTotalSecondsRemaining(60);
+    setTotalSecondsRemaining(30);
     setScore(0);
     setShapes([]);
   }, []);
