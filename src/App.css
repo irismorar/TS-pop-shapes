@@ -1,156 +1,246 @@
-@import url("https://fonts.googleapis.com/css2?family=Henny+Penny&family=Kablammo&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Henny+Penny&display=swap');
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 :root {
-  --width-shape: min(7vh, 7vw);
-  --height-shape: min(7vh, 7vw);
+  /* ---------- sizing system ---------- */
+  --shape-size: clamp(2.75rem, 7vmin, 55px);
+  --shape-border: clamp(4px, 0.5vmin, 10px);
+  --radius: clamp(0.5rem, 1vmin, 1rem);
+
+  /* ---------- typography ---------- */
+  --text-sm: clamp(0.95rem, 1vw + 0.35rem, 1.2rem);
+  --text-md: clamp(1.1rem, 1.4vw + 0.45rem, 1.6rem);
+  --text-lg: clamp(1.6rem, 2.8vw + 0.4rem, 2.8rem);
+  --text-xl: clamp(2rem, 6vmin, 5rem);
+  --text-huge: clamp(30rem, 70vmin, 50rem);
+
+  /* ---------- spacing ---------- */
+  --space-1: clamp(0.5rem, 1vmin, 0.75rem);
+  --space-2: clamp(0.75rem, 1.5vmin, 1rem);
+  --space-3: clamp(1rem, 2vmin, 1.5rem);
+  --space-4: clamp(1.5rem, 3vmin, 2.5rem);
+
+  /* ---------- layout ---------- */
+  --modal-width: min(92vw, 48rem);
+
+  /* ---------- colors ---------- */
+  --bg: hsl(82, 49%, 54%);
+  --panel: hsl(202, 49%, 54%);
+  --button-bg: hsl(52, 86%, 70%);
+  --text: hsl(0, 0%, 13%);
+  --timer: hsl(0, 0%, 0%);
+  --circle: hsl(232, 49%, 54%);
+  --circle-hover: hsl(232, 85%, 54%);
+  --square: hsl(292, 49%, 54%);
+  --square-hover: hsl(292, 85%, 54%);
+  --shape-border-color: hsla(0, 100%, 0%, 0.3);
+  --button-shadow: hsla(54, 35%, 16%, 0.25);
 }
 
-html {
-  height: 100vh;
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  background-color: hsl(82, 49%, 54%);
+  min-height: 100dvh;
   overflow: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  user-select: none;
   font-family: "Henny Penny", system-ui;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
   font-variation-settings: "MORF" 0;
-  user-select: none;
 }
 
+/* ---------- tutorial ---------- */
+
 .tutorial-box {
-  width: min(100vh, 100vw);
-  padding: 2rem 5rem;
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-  background-color: hsl(202, 49%, 54%);
-  font-size: min(3.5vh, 5.5vw);
-  line-height: 1.75em;
-  color: hsl(0, 0%, 13%);
-  overflow-y: auto;
-  border-radius: 10px;
+  width: var(--modal-width);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  background-color: var(--panel);
+  color: var(--text);
+  font-size: var(--text-lg);
+  line-height: 1.6;
 }
 
 .tutorial-box h1 {
-  font-size: min(5vh, 5vw);
-  line-height: 1.5em;
-  margin-bottom: 1em;
+  margin-bottom: 0.75em;
+  font-size: var(--text-lg);
+  line-height: 1.2;
 }
 
 .tutorial-box div {
   display: flex;
   justify-content: center;
-  margin: 2rem 0;
+  margin: var(--space-3) 0;
 }
 
+.side-box {
+  margin: var(--space-3) 0 0 var(--space-3);
+}
+
+/* ---------- buttons ---------- */
+
 button {
-  font-size: min(2.5vh, 2.5vw);
-  font-family: inherit;
-  background-color: transparent;
-  color: inherit;
-  padding: min(0.5vh, 0.5vw) min(4vh, 4vw);
-  background-color: hsl(52, 86%, 70%);
-  color: hsl(0, 0%, 13%);
-  cursor: inherit;
-  border-radius: 0.5em;
-  transition: top 0.1s ease-in-out;
+  min-height: 44px;
+  padding: clamp(0.65rem, 1.1vmin, 0.9rem) clamp(1.25rem, 4vmin, 2.5rem);
+  border: 0;
+  border-radius: 0.6em;
+  font: inherit;
+  font-size: var(--text-lg);
+  color: var(--text);
+  background-color: var(--button-bg);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 button:hover {
-  background-color: hsla(52, 86%, 70%, 0.9);
-  box-shadow: 0 0.3em 0.5em hsla(54, 35%, 16%, 0.9);
+  background-color: hsla(52, 86%, 70%, 0.92);
+  box-shadow: 0 0.3em 0.5em var(--button-shadow);
 }
 
 button:active {
   background-color: hsla(52, 86%, 70%, 0.75);
-  top: 0.1em;
+  transform: translateY(0.1em);
 }
 
 .start-game-button {
-  margin-top: min(2vh, 2vw);
+  margin-top: var(--space-2);
 }
 
+/* ---------- messages ---------- */
+
 .timer {
-  font-size: min(75vh, 75vw);
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  color: hsl(0, 0%, 0%);
-  opacity: 0.2;
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 50% auto auto 50%;
   transform: translate(-50%, -53%);
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: var(--text-huge);
+  line-height: 1;
+  color: var(--timer);
+  opacity: 0.2;
   cursor: default;
 }
 
-.pause-box {
+.pause-box,
+.finish-message-box {
   width: 100%;
-  font-size: min(10vh, 10vw);
-  padding-top: 1.5rem;
-  text-transform: uppercase;
-  background-color: hsl(52, 86%, 70%);
+  padding: var(--space-4) 0 var(--space-3) 0;
+  font-size: var(--text-xl);
+  color: var(--text);
+  text-align: center;
+}
+
+.pause-box {
   position: fixed;
-  top: 50%;
-  left: 50%;
+  inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
   z-index: 3;
-  text-align: center;
-  letter-spacing: 0.5rem;
-  color: hsl(0, 0%, 13%);
+  background-color: var(--button-bg);
+  text-transform: uppercase;
+  letter-spacing: clamp(0.08rem, 0.6vmin, 0.5rem);
+  gap: var(--space-2);
 }
 
 .finish-message-box {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  font-size: min(10vh, 10vw);
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-  color: hsl(0, 0%, 13%);
+  gap: var(--space-2);
 }
 
-/*----------shapes-----------*/
+/* ---------- shapes ---------- */
+
 .shape {
-  cursor: crosshair;
   position: absolute;
-  width: var(--width-shape);
-  height: var(--height-shape);
+  width: var(--shape-size);
+  aspect-ratio: 1;
+  cursor: crosshair;
   transition:
     transform 0.1s ease-out,
     background-color 0.3s ease;
 }
 
 .shape:hover {
-  transform: scale(1.2);
+  transform: scale(1.12);
+}
+
+.circle,
+.square {
+  border: var(--shape-border) solid var(--shape-border-color);
 }
 
 .circle {
-  background-color: hsl(232, 49%, 54%);
-  border: 4px solid hsla(0, 100%, 0%, 0.3);
+  background-color: var(--circle);
   border-radius: 50%;
 }
 
 .circle:hover {
-  background-color: hsl(232, 85%, 54%);
+  background-color: var(--circle-hover);
 }
 
 .square {
-  background-color: hsl(292, 49%, 54%);
-  border: 4px solid hsla(0, 100%, 0%, 0.3);
+  background-color: var(--square);
 }
 
 .square:hover {
-  background-color: hsl(292, 85%, 54%);
+  background-color: var(--square-hover);
 }
+
+
+/* ---------- touch devices ---------- */
+
+ @media (hover: none) and (pointer: coarse) {
+
+  :root {
+    --shape-size: clamp(3.25rem, 9vmin, 6rem);
+  }
+
+  .shape:hover {
+    transform: none;
+  }
+
+  .shape:active {
+    transform: scale(1.12);
+  }
+
+  .circle:hover,
+  .square:hover {
+    background-color: inherit;
+  }
+
+  button {
+    min-height: 48px;
+    padding: 0.8rem 2rem;
+  }
+
+  button:active {
+    transform: scale(0.97);
+    box-shadow: none;
+  }
+
+  .timer {
+    font-size: var(--text-huge);
+  }
+
+  .tutorial-box {
+    -webkit-overflow-scrolling: touch;
+  }
+
+} 

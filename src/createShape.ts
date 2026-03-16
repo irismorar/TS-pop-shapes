@@ -16,8 +16,8 @@ export function createShape(): ShapeType {
   return {
     id: crypto.randomUUID(),
     shapeForm,
-    x: Math.random() * (window.innerWidth - 60),
-    y: Math.random() * (window.innerHeight - 60),
+    x: Math.random() * (window.innerWidth - 55),
+    y: Math.random() * (window.innerHeight - 55),
     points: scoreDictionary[shapeForm],
   };
 }

@@ -1,72 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createShape } from "./createShape";
+import { useCallback, useState } from "react";
 import type { ShapeType } from "./createShape";
+import { usePauseGame } from "./usePauseGame";
+import { useTimer } from "./useTimer";
+import { useCreateShape } from "./useCreateShape";
 
-type Shapes = ShapeType[];
+export type Shapes = ShapeType[];
 
 export function useShapes() {
   const [page, setPage] = useState<"tutorial" | "play" | "win" | "lose">(
     "tutorial",
   );
   const [shapes, setShapes] = useState<Shapes>([]);
-  const intervalRef = useRef<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [score, setScore] = useState(0);
   const [totalSecondsRemaining, setTotalSecondsRemaining] = useState(30);
-  const timerRef = useRef<number | null>(null);
 
-  const togglePause = useCallback(() => {
-    setIsPaused((prev) => !prev);
-  }, []);
-
-  useEffect(() => {
-    if (!isPaused && page === "play") {
-      intervalRef.current = setInterval(() => {
-        setShapes((prev) => {
-          return [...prev, createShape()];
-        });
-      }, 500);
-    }
-
-    return () => {
-      if (intervalRef.current === null) {
-        return;
-      }
-      clearInterval(intervalRef.current);
-    };
-  }, [isPaused, page]);
-
-  useEffect(() => {
-    if (page === "play" && !isPaused) {
-      timerRef.current = setInterval(() => {
-        if (totalSecondsRemaining === 0) {
-          setPage("lose");
-          return;
-        }
-        setTotalSecondsRemaining((prev) => prev - 1);
-      }, 1000);
-    }
-
-    return () => {
-      if (timerRef.current === null) {
-        return;
-      }
-      clearInterval(timerRef.current);
-    };
-  }, [isPaused, page, totalSecondsRemaining]);
-
-  useEffect(() => {
-    const handleKeyUp = (event: KeyboardEvent) => {
-      if (event.key === "p") {
-        setIsPaused((prev) => !prev);
-      }
-    };
-    document.addEventListener("keyup", handleKeyUp);
-
-    return () => {
-      document.removeEventListener("keyup", handleKeyUp);
-    };
-  }, []);
+  useCreateShape(isPaused, page, setShapes);
+  useTimer(
+    isPaused,
+    page,
+    totalSecondsRemaining,
+    setPage,
+    setTotalSecondsRemaining,
+  );
+  usePauseGame(setIsPaused);
 
   const popShape = useCallback(
     (poppedShape: ShapeType) => {
@@ -93,6 +50,10 @@ export function useShapes() {
     setTotalSecondsRemaining(30);
     setScore(0);
     setShapes([]);
+  }, []);
+
+  const togglePause = useCallback(() => {
+    setIsPaused((prev) => !prev);
   }, []);
 
   return {

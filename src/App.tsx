@@ -17,7 +17,12 @@ export default function App() {
 
   return (
     <section className="game-container">
-      {isPaused && <div className="pause-box">Pause</div>}
+      {isPaused && (
+        <div className="pause-box">
+          <div>Pause</div>
+          <div>{score}</div>
+        </div>
+      )}
       {page === "tutorial" && (
         <section className="tutorial-box">
           <h1>Hey, famous!</h1>
@@ -27,7 +32,7 @@ export default function App() {
           <br />
           Whatch out: the battle only lasts{" "}
           <span style={{ color: "hsl(0, 0%, 100%)" }}>30</span> seconds!
-          <br /> <br /> Crack on!
+          <br /> Crack on!
           <div>
             <button
               className="start-game-button"
@@ -47,7 +52,6 @@ export default function App() {
             return <Shape key={shape.id} shape={shape} onPopShape={popShape} />;
           })}
           <div className="side-box">
-            <div>Score: {score}</div>
             <button onClick={() => togglePause()}>
               {isPaused ? "Unpause" : "Pause"}
             </button>
@@ -56,9 +60,9 @@ export default function App() {
       )}
       {page === "win" && (
         <section className="finish-message-box">
-          Winner detected!
-          <br />
-          Ego level increasing...
+          <div>Winner detected!</div>
+          <div>Ego level increasing...</div>
+          <button onClick={() => restart()}>Restart</button>
         </section>
       )}
       {page === "lose" && (
